@@ -6,6 +6,8 @@
 
 ## 如何試用
 
+[開啟免登入體驗版](https://suu0306.github.io/CollabHub/) · 點右上角頭像可切換角色。請使用虛構資料，變更只保存在目前瀏覽器。
+
 下載 [CollabHub.html](./CollabHub.html)，用 Chrome 或 Edge 開啟。離線版使用瀏覽器的 localStorage，請在相同瀏覽器、相同檔案位置操作。資料不會同步到其他裝置。
 
 ## 示範流程
@@ -18,7 +20,7 @@
 ## 架構與限制
 
 - 首頁有 8 個範例專題、5 個示範角色。請使用虛構資料，範例作品集網址僅供測試。
-- 線上版使用 ChatGPT Sites 身分驗證、Vinext、Cloudflare Workers 和 D1。每個登入帳號有自己的示範空間，角色之間可以操作同一組資料。尚未提供跨帳號共同編輯。
+- 私人展示版使用 ChatGPT Sites 身分驗證、Vinext、Cloudflare Workers 和 D1。每個登入帳號有自己的示範空間，角色之間可以操作同一組資料。尚未提供跨帳號共同編輯。
 - 公開原始碼不會開放私人網站或資料庫存取權。線上版的身分標頭須由受信任的主機提供。
 - 公開版已移除原部署識別碼。核心前端在 index.html，執行 npm ci 和 node make.mjs 可產生 public/home.html。API 在 app/api/route.ts，資料表定義在 db/schema.ts，遷移檔在 drizzle。
 - 使用 AI 協助製作介面、程式與測試。圖示使用 Lucide，授權說明隨 HTML 附上。

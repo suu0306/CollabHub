@@ -52,10 +52,10 @@ let projects=[
 ].map(([name,desc,cat,tags,roles,owner],id)=>({id,name,desc,cat,tags:tags.split(','),roles:roles.split(','),owner,time:Date.now()-(id+1)**2*3600000,apps:[],tasks:[]}))
 projects[3].apps=[{u:2,r:0,status:1,url:people[2].url,msg:'我能負責地圖介面。'},{u:1,r:1,status:0,url:people[1].url,msg:'我熟悉 Python 和商圈資料分析。'}]
 projects[3].tasks=['訪談校園周邊店家','繪製地圖頁原型','整理店家菜單資料'].map((name,i)=>({name,u:i%2*2,state:2-i,due:''}))
-let db={people,projects},uid=+sessionStorage.getItem('roleHub')||0,rev=0,page=0,cat=0,q='',skill='',sort=0,offline=location.protocol==='file:',key='collabHubV3',timer,busy=false
+let db={people,projects},uid=+sessionStorage.getItem('roleHub')||0,rev=0,page=0,cat=0,q='',skill='',sort=0,offline=true,key='collabHubV3',timer,busy=false
 const me=()=>db.people[uid],P=id=>db.projects[id],app=p=>p.apps.find(a=>a.u===uid),member=p=>p.owner===uid||app(p)?.status===1,openRoles=p=>p.roles.map((_,i)=>i).filter(i=>!p.apps.some(a=>a.status===1&&a.r===i)),person=u=>esc(db.people[u].name),avatar=u=>`<span class="avatar" style="background:${['#ffe4bc','#dcf1e8','#efe3ff','#dfeaff','#ffe1e2'][u]}">${esc(db.people[u].name.slice(-1))}</span>`
 function note(s){clearTimeout(timer);$('toast').textContent=s;timer=setTimeout(()=>$('toast').textContent='',3000)}
-async function init(){try{if(offline){db=JSON.parse(localStorage.getItem(key))||db}else{let r=await fetch('/api');if(!r.ok)throw Error();let v=await r.json();rev=v.revision;if(rev)db=JSON.parse(v.payload)}render()}catch{$('main').innerHTML='<div class="panel">資料讀取失敗，請確認登入與網路連線。<button onclick="location.reload()">重新載入</button></div>'}}
+async function init(){try{if(offline){db=JSON.parse(localStorage.getItem(key))||db}else{let r=await fetch('/api');if(!r.ok)throw Error();let v=await r.json();rev=v.revision;if(rev)db=JSON.parse(v.payload)}render()}catch{$('main').innerHTML='<div class="panel">無法讀取本機示範資料，請確認瀏覽器允許儲存資料。<button onclick="location.reload()">重新載入</button></div>'}}
 async function save(change,msg,after){
  if(busy)return;busy=true;let prev=structuredClone(db)
  try{change();let payload=JSON.stringify(db)
@@ -69,7 +69,7 @@ function go(n){page=n;cat=0;q=skill='';dlg.close();render();scrollTo(0,0)}
 function render(){
  $('bar').innerHTML=`<div class="brand" onclick="go(0)"><svg viewBox="0 0 40 40"><g transform="rotate(40 20 20)" fill="none" stroke-width="6"><rect x="4" y="6" width="15" height="28" rx="7.5" stroke="#0c775e"/><rect x="21" y="6" width="15" height="28" rx="7.5" stroke="#57bc8e"/></g></svg>專題搭子</div><nav>${pages.map((s,i)=>btn(I(['Compass','PanelsTopLeft','Inbox','Bookmark'][i])+s,'go('+i+')',page===i?'active':'')).join('')}</nav>${btn(I('Plus')+'發布招募','publish()','primary push')}<button class="profile" aria-label="個人檔案與切換角色" onclick="profile()">${avatar(uid)}${I('ChevronDown')}</button>`
  if(page===2)return manage()
- $('main').innerHTML=(page?'':`<section class="hero">${$('art').innerHTML}<h1>找到你的<em>專題搭子</em></h1><p>跨系組隊，讓你的好點子變成作品。</p><div class="row search">${I('Search')}<input type="search" aria-label="搜尋專題" placeholder="搜尋專題、技能或職缺" value="${esc(q)}" oninput="q=this.value;list()" onkeydown="if(event.key==='Enter')searchNow()">${btn('搜尋','searchNow()','primary')}</div></section>`)+`<div class="row top" id="heading"><h2>${page?pages[page]:'探索專題'}</h2><span class="count" id="count"></span><select aria-label="排序" class="push" onchange="sort=+this.value;list()">${opt(0,'最新發布',!sort)+opt(1,'最多缺額',sort)}</select></div><div id="filters" class="filters"></div><div id="grid" class="grid"></div>`
+ $('main').innerHTML=(page?'':`<section class="hero">${$('art').innerHTML}<h1>找到你的<em>專題搭子</em></h1><p>體驗版 · 點右上角頭像可切換示範角色。</p><div class="row search">${I('Search')}<input type="search" aria-label="搜尋專題" placeholder="搜尋專題、技能或職缺" value="${esc(q)}" oninput="q=this.value;list()" onkeydown="if(event.key==='Enter')searchNow()">${btn('搜尋','searchNow()','primary')}</div></section>`)+`<div class="row top" id="heading"><h2>${page?pages[page]:'探索專題'}</h2><span class="count" id="count"></span><select aria-label="排序" class="push" onchange="sort=+this.value;list()">${opt(0,'最新發布',!sort)+opt(1,'最多缺額',sort)}</select></div><div id="filters" class="filters"></div><div id="grid" class="grid"></div>`
  list()
 }
 function searchNow(){list();$('heading').scrollIntoView({behavior:'smooth'})}
@@ -90,7 +90,7 @@ function modal(title,html){dlg.innerHTML=`<div class="row"><h2>${esc(title)}</h2
 function field(label,name,value='',type='text',req=true){return `<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" maxlength="120" ${req?'required':''}></label>`}
 function form(html,label,fn){modal(label,`<form>${html}<button class="primary">${label}</button></form>`);dlg.querySelector('form').onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));for(let k in data)data[k]=data[k].trim();if([...e.target.querySelectorAll('[required]')].some(i=>!data[i.name]))return alert('請填寫必填欄位');fn(data)}}
 function profile(){
- modal('個人檔案',`<p>${person(uid)} · ${esc(me().dep)}</p>${btn('編輯個人檔案','edit()','outline')}<h3>切換示範角色</h3><small>角色共用這個私人示範空間。請使用虛構資料。</small>${db.people.map((u,i)=>btn(avatar(i)+person(i)+' · '+esc(u.dep)+(i===uid?' ✓':''),'switchTo('+i+')')).join('')}<small>${offline?'離線版 · 資料儲存在此瀏覽器':'私人版 · 資料儲存在你的雲端資料庫'}</small>`)
+ modal('個人檔案',`<p>${person(uid)} · ${esc(me().dep)}</p>${btn('編輯個人檔案','edit()','outline')}<h3>切換示範角色</h3><small>角色共用這個私人示範空間。請使用虛構資料。</small>${db.people.map((u,i)=>btn(avatar(i)+person(i)+' · '+esc(u.dep)+(i===uid?' ✓':''),'switchTo('+i+')')).join('')}<small>${offline?'體驗版 · 資料只儲存在此瀏覽器':'私人版 · 資料儲存在你的雲端資料庫'}</small>`)
 }
 function switchTo(i){uid=i;sessionStorage.setItem('roleHub',i);go(0);note('目前角色為 '+me().name)}
 const valid=url=>{try{return new URL(url).protocol==='https:'}catch{return false}}
