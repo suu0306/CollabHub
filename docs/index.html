@@ -8,6 +8,7 @@ dialog{color:inherit;border:0;border-radius:20px;width:min(510px,94%);padding:26
 @media(max-width:1020px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero>svg{right:-100px}.search{max-width:45%}header>div{gap:12px}nav{gap:12px}.filters .push{margin:0}}
 @media(max-width:800px){header>div{height:auto;padding-top:12px;flex-wrap:wrap;gap:5px}nav{order:4;width:100%;justify-content:space-between;height:51px;gap:0}nav button{font-size:14px}.brand{font-size:19px;gap:4px}header .primary{padding:9px;font-size:14px}.hero{padding:23px 19px 146px;margin:18px 0}.hero>svg{height:155px;top:auto;bottom:0;right:0}.hero p{font-size:14px;margin:6px 0 15px}.search{max-width:none;font-size:14px}.search button{padding:8px 13px}.board{grid-template-columns:1fr}.filters button,select{padding:7px 11px;font-size:14px}select{padding-right:31px}.filters{gap:6px}.profile{padding:3px}.profile svg{display:none}}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.hero h1{font-size:29px}article{padding:19px}.profile .avatar{height:32px;width:32px}nav svg{display:none}}
+@media(max-width:520px){header .outline{padding:7px 8px;font-size:14px}.brand{font-size:17px}.brand svg{width:28px}header .primary{padding:8px 5px}header .primary svg{display:none}header>div{width:96%}}dialog button{max-width:100%;white-space:normal;overflow-wrap:anywhere}dialog h2{overflow-wrap:anywhere}dialog .outline{margin:8px 0}
 </style><header><div id="bar"></div></header><main id="main"></main><dialog id="dlg"></dialog><div id="toast" role="status"></div>
 <template id="art"><svg viewBox="0 0 680 265" xmlns="http://www.w3.org/2000/svg">
 <defs><g id="pine"><path fill="#31896f" d="M0 0l-13 32h6l-12 24h38L7 32h6Z"/><path stroke="#185b4c" stroke-width="3" d="M0 20v49"/></g><g id="cloud" fill="#fff" opacity=".85"><path d="M0 0q7-18 27-15a24 24 0 0146 3Q96-16 100 0"/></g></defs>
@@ -35,42 +36,85 @@ dialog{color:inherit;border:0;border-radius:20px;width:min(510px,94%);padding:26
 <rect fill="#f17c46" x="422" y="139" width="48" height="65" rx="16"/><rect fill="#ffac59" x="428" y="168" width="37" height="26" rx="7"/><path stroke="#fff3ca" stroke-width="4" d="M441 153h10M434 176h22"/>
 <path stroke="#ff9850" stroke-width="4" d="M369 91l-9-6m20-5-2-10m16 16 8-9"/>
 </g><path fill="#175e50" d="M0 265q128-30 250 0m333 0q-27-51 14-27-2-41 32-7 6-60 27-18l24-18v70"/>
-</svg></template><script>
+</svg></template><script>window.HUB_CONFIG={url:'https://gbmehdcnlfhlohpuryjx.supabase.co',key:'sb_publishable_mWWMAOfytehR_DR3M-UKdw_nANAAfv9'};</script><script src="./client.js"></script><script>
 const icons={"Compass":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-compass\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"></path></svg>","PanelsTopLeft":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-panels-top-left\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M3 9h18\"></path><path d=\"M9 21V9\"></path></svg>","Inbox":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-inbox\" aria-hidden=\"true\"><polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"></polyline><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"></path></svg>","Bookmark":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bookmark\" aria-hidden=\"true\"><path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"></path></svg>","Plus":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>","ChevronDown":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>","Search":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-search\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle></svg>","Leaf":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-leaf\" aria-hidden=\"true\"><path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"></path><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"></path></svg>","Bot":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bot\" aria-hidden=\"true\"><path d=\"M12 8V4H8\"></path><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\"></rect><path d=\"M2 14h2\"></path><path d=\"M20 14h2\"></path><path d=\"M15 13v2\"></path><path d=\"M9 13v2\"></path></svg>","AudioLines":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-audio-lines\" aria-hidden=\"true\"><path d=\"M2 10v3\"></path><path d=\"M6 6v11\"></path><path d=\"M10 3v18\"></path><path d=\"M14 8v7\"></path><path d=\"M18 5v13\"></path><path d=\"M22 10v3\"></path></svg>","Utensils":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-utensils\" aria-hidden=\"true\"><path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"></path><path d=\"M7 2v20\"></path><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"></path></svg>","Box":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-box\" aria-hidden=\"true\"><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"></path><path d=\"m3.3 7 8.7 5 8.7-5\"></path><path d=\"M12 22V12\"></path></svg>","PawPrint":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-paw-print\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"4\" r=\"2\"></circle><circle cx=\"18\" cy=\"8\" r=\"2\"></circle><circle cx=\"20\" cy=\"16\" r=\"2\"></circle><path d=\"M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z\"></path></svg>","Users":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-users\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"></path><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle></svg>","X":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>"};
 const $=id=>document.getElementById(id),I=n=>icons[n],esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
 const cats=['全部','網站開發','行動應用','AI 應用','設計創作','其他'],pages=['招募大廳','我的專題','應徵管理','我的收藏'],states=['待處理','進行中','已完成'],statuses=['待審核','已錄取','未錄取']
-let people=['林小晴 資管系 Figma,React','陳宇翔 資工系 Python,React','許子涵 設計系 UI/UX,Figma','吳柏翰 資管系 Flutter,SQL','張語安 傳播系 企劃,剪輯'].map(s=>{let [name,dep,skills]=s.split(' ');return {name,dep,skills,url:'https://github.com/example',saved:[]}})
-let projects=[
-['綠點・校園二手交換平台','讓閒置物品在校園裡找到新主人，透過地圖定位與面交預約，打造永續校園。',1,'React,Firebase,Figma','前端工程師,UI 設計師',1],
-['AI 智慧筆記助手','用 AI 將課堂錄音整理成重點摘要，自動生成複習題，幫助同學準備考試。',3,'Python,OpenAI,FastAPI','後端工程師,AI 工程師',2],
-['聲嶼・心情音樂日記','用一首歌記錄每天的心情，將情緒變化轉成專屬於你的音樂地圖。',2,'Flutter,UI/UX,Figma','App 工程師,視覺設計師',3],
-['食光・校園美食地圖','整合校園周邊的店家菜單與評價，依照預算與步行距離推薦午餐。',1,'Vue,Node.js,SQL','前端工程師,資料分析師',0],
-['島嶼記憶互動展','採集在地故事與街道影像，用動態視覺打造可互動的線上展覽。',4,'Blender,Three.js,Figma','動態設計師,策展企劃',4],
-['毛孩回家計畫','透過影像辨識比對走失動物與協尋通報，協助飼主找回走失的寵物。',3,'Python,PyTorch,React','AI 工程師,前端工程師',1],
-['一起動・運動揪團','依時段和場地尋找球友，整合報名、候補與行程提醒。',2,'Swift,Firebase','iOS 工程師,產品設計師',3],
-['老城散步指南','訪談老店主人，製作一份結合聲音與插畫的城市散步指南。',5,'插畫,企劃,剪輯','聲音剪輯,插畫師',4]
-].map(([name,desc,cat,tags,roles,owner],id)=>({id,name,desc,cat,tags:tags.split(','),roles:roles.split(','),owner,time:Date.now()-(id+1)**2*3600000,apps:[],tasks:[]}))
-projects[3].apps=[{u:2,r:0,status:1,url:people[2].url,msg:'我能負責地圖介面。'},{u:1,r:1,status:0,url:people[1].url,msg:'我熟悉 Python 和商圈資料分析。'}]
-projects[3].tasks=['訪談校園周邊店家','繪製地圖頁原型','整理店家菜單資料'].map((name,i)=>({name,u:i%2*2,state:2-i,due:''}))
-let db={people,projects},uid=+sessionStorage.getItem('CollabHub.demo.role')||0,rev=0,page=0,cat=0,q='',skill='',sort=0,offline=true,key='CollabHub.demo.v3',timer,busy=false
-const me=()=>db.people[uid],P=id=>db.projects[id],app=p=>p.apps.find(a=>a.u===uid),member=p=>p.owner===uid||app(p)?.status===1,openRoles=p=>p.roles.map((_,i)=>i).filter(i=>!p.apps.some(a=>a.status===1&&a.r===i)),person=u=>esc(db.people[u].name),avatar=u=>`<span class="avatar" style="background:${['#ffe4bc','#dcf1e8','#efe3ff','#dfeaff','#ffe1e2'][u]}">${esc(db.people[u].name.slice(-1))}</span>`
+let db={people:{},projects:[]},uid=0,page=0,cat=0,q='',skill='',sort=0,timer,busy=false
+const me=()=>db.people[uid],P=id=>db.projects.find(p=>p.id===id),app=p=>p.apps.find(a=>a.u===uid),member=p=>p.owner===uid||app(p)?.status===1,openRoles=p=>p.roles.map((_,i)=>i).filter(i=>!p.apps.some(a=>a.status===1&&a.r===i)),person=u=>esc(db.people[u].name),avatar=u=>`<span class="avatar" style="background:${['#ffe4bc','#dcf1e8','#efe3ff','#dfeaff','#ffe1e2'][u%5]}">${esc(db.people[u].name.slice(-1))}</span>`
 function note(s){clearTimeout(timer);$('toast').textContent=s;timer=setTimeout(()=>$('toast').textContent='',3000)}
-function init(){
- try{db=JSON.parse(localStorage.getItem(key))||db}catch{note('無法讀取瀏覽器資料，已載入範例')}
- if(!db.people[uid])uid=0
- render()
+let client,sessionID,updating=false,version=0
+const localPosts=()=>{try{return (JSON.parse(localStorage.getItem('CollabHub.demo.v3'))?.projects||[]).filter(p=>Number.isInteger(p.id)&&p.id>=8&&Array.isArray(p.roles)&&Array.isArray(p.tags))}catch{return []}}
+async function init(){
+ client=window.connectHub(HUB_CONFIG.url,HUB_CONFIG.key)
+ let {data:{session}}=await client.auth.getSession()
+ sessionID=session?.user.id||null
+ client.auth.onAuthStateChange((event,s)=>{if(!updating&&(s?.user.id||null)!==sessionID)location.reload()})
+ await save('read',{},'')
+ window.addEventListener('focus',refresh)
+ setInterval(refresh,15000)
 }
-function save(change,msg,after){
- change()
- try{localStorage.setItem(key,JSON.stringify(db))}catch{msg='本次變更只保留到重新整理前'}
- dlg.close();render();if(after)after();note(msg)
+function login(reg=false){
+ if(uid)return profile()
+ modal(reg?'建立帳號':'登入專題搭子',`<p class="muted">${reg?'不需要電子郵件。帳號名稱會作為初始公開暱稱，忘記密碼無法用信箱找回。':'用自己的帳號登入，就能發布、應徵及查看團隊任務。'}</p><form id="access"><label>帳號名稱<input name="username" required maxlength="24" autocomplete="username" placeholder="中文、英文、數字或底線"></label><label>密碼<input name="password" type="password" required minlength="8" maxlength="64" autocomplete="${reg?'new':'current'}-password" placeholder="至少 8 個字元"></label>${reg?'<label>再次輸入密碼<input name="confirm" type="password" required autocomplete="new-password"></label>':''}<p id="result" role="alert" style="color:#a4351b"></p><button class="primary">${reg?'註冊':'登入'}</button></form>${btn(reg?'已有帳號，登入':'還沒有帳號？免費註冊','login('+!reg+')')}`)
+ $('access').onsubmit=async e=>{
+ e.preventDefault()
+ let fields=new FormData(e.target),name=fields.get('username').normalize('NFKC').trim(),password=fields.get('password'),out=$('result'),button=e.target.querySelector('button')
+ if(!/^[\p{L}\p{N}_-]{1,24}$/u.test(name))return out.textContent='請使用 1 至 24 個字的中文、英文、數字、底線或連字號。'
+ if(reg&&password!==fields.get('confirm'))return out.textContent='兩次輸入的密碼不一致。'
+ if(new TextEncoder().encode(password).length>72)return out.textContent='密碼過長，請縮短後重試。'
+ button.disabled=true;updating=true;out.textContent='連線中…'
+ try{
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('collabhub-v1:'+name.toLowerCase()))
+ const email='ch'+Array.from(new Uint8Array(hash).slice(0,24),v=>v.toString(16).padStart(2,'0')).join('')+'@accounts.collabhub.invalid'
+ let {data,error}=reg?await client.auth.signUp({email,password,options:{data:{nickname:name}}}):await client.auth.signInWithPassword({email,password})
+ if(error||!data.session){out.textContent=error?.status===429?'嘗試太頻繁，請稍後再試。':reg?(error?.code==='user_already_exists'?'帳號已有人使用，請換一個或直接登入。':'註冊失敗，請換個帳號名稱或更安全的密碼。'):'帳號或密碼不正確，請重新輸入。';return}
+ sessionID=data.user.id;dlg.close()
+ if(reg)await save('profile',{name,dep:'未填科系',skills:'',url:''},'註冊成功')
+ else await save('read',{},'登入成功')
+ }catch{out.textContent='連線失敗，請稍後再試。'}finally{updating=false;button.disabled=false}
+ }
 }
+async function save(action,d,msg,after){
+ if(busy)return
+ busy=true;version++
+ try{
+ const {data,error}=sessionID?await client.rpc('collabhub',{action,d}):await client.rpc('collabhub_list')
+ if(error)throw error
+ db=data;uid=data.uid;dlg.close();render();if(after)after();if(msg)note(msg)
+ }catch(e){
+ let message=/^[\u4e00-\u9fff]/.test(e.message)?e.message:'操作未完成，請檢查連線並重新整理。'
+ if(action==='read')$('main').innerHTML='<div class="panel">'+esc(message)+btn('重新整理','location.reload()')+(sessionID?btn('登出','logout()'):'')+'</div>'
+ else alert(message)
+ }finally{busy=false}
+}
+let refreshing=false
+async function refresh(){
+ if(refreshing||busy||updating||document.hidden||dlg.open||document.activeElement?.matches('input,select,textarea'))return
+ let v=version;refreshing=true
+ try{
+ let {data,error}=sessionID?await client.rpc('collabhub',{action:'read',d:{}}):await client.rpc('collabhub_list')
+ if(!error&&data&&v===version&&!dlg.open&&!document.activeElement?.matches('input,select,textarea')&&JSON.stringify(data)!==JSON.stringify(db)){
+ const wasBoard=!!document.querySelector('.board');db=data;uid=data.uid
+ if(wasBoard&&P(current)&&member(P(current)))board(current);else render()
+ }
+ }finally{refreshing=false}
+}
+async function logout(){let {error}=await client.auth.signOut({scope:'local'});if(error)return alert('登出失敗，請重試。');location.reload()}
+function profile(){modal('個人檔案','<p>'+person(uid)+' · '+esc(me().dep)+'</p><p>發布後，暱稱、科系和招募內容會公開。應徵的作品集與自我介紹只會提供給該專題發起人。</p>'+btn('編輯個人檔案','edit()','outline')+btn('匯入舊貼文','imports()')+btn('登出','logout()'))}
+function imports(){
+ if(!uid)return login()
+ let list=localPosts()
+ modal('匯入舊貼文','<p>請只匯入你自己寫的招募文。確認並按下「發布招募」後才會公開，不會上傳舊的應徵紀錄或任務。</p>'+(list.length?list.map((p,i)=>btn(esc(String(p.name).slice(0,20)),'publish(localPosts()['+i+'])','outline')).join(''):'<p>此瀏覽器找不到舊貼文。請用原本發布時的裝置和瀏覽器開啟同一個網址。</p>'))
+}
+
 const btn=(label,act,cls='')=>`<button type="button" class="${cls}" onclick="${act}">${label}</button>`,opt=(v,label,on)=>`<option value="${esc(v)}" ${on?'selected':''}>${esc(label)}</option>`
-function go(n){page=n;cat=0;q=skill='';dlg.close();render();scrollTo(0,0)}
+function go(n){if(n&&!uid)return login();page=n;cat=0;q=skill='';dlg.close();render();scrollTo(0,0)}
 function render(){
- $('bar').innerHTML=`<div class="brand" onclick="go(0)"><svg viewBox="0 0 40 40"><g transform="rotate(40 20 20)" fill="none" stroke-width="6"><rect x="4" y="6" width="15" height="28" rx="7.5" stroke="#0c775e"/><rect x="21" y="6" width="15" height="28" rx="7.5" stroke="#57bc8e"/></g></svg>專題搭子</div><nav>${pages.map((s,i)=>btn(I(['Compass','PanelsTopLeft','Inbox','Bookmark'][i])+s,'go('+i+')',page===i?'active':'')).join('')}</nav>${btn(I('Plus')+'發布招募','publish()','primary push')}<button class="profile" aria-label="個人檔案與切換角色" onclick="profile()">${avatar(uid)}${I('ChevronDown')}</button>`
+ $('bar').innerHTML=`<div class="brand" onclick="go(0)"><svg viewBox="0 0 40 40"><g transform="rotate(40 20 20)" fill="none" stroke-width="6"><rect x="4" y="6" width="15" height="28" rx="7.5" stroke="#0c775e"/><rect x="21" y="6" width="15" height="28" rx="7.5" stroke="#57bc8e"/></g></svg>專題搭子</div><nav>${pages.map((s,i)=>btn(I(['Compass','PanelsTopLeft','Inbox','Bookmark'][i])+s,'go('+i+')',page===i?'active':'')).join('')}</nav>${btn(I('Plus')+'發布招募','publish()','primary push')}${uid?'<button class="profile" aria-label="個人檔案與登出" onclick="profile()">'+avatar(uid)+I('ChevronDown')+'</button>':btn('登入','login()','outline')+btn('註冊','login(true)','outline')}`
  if(page===2)return manage()
- $('main').innerHTML=(page?'':`<section class="hero">${$('art').innerHTML}<h1>找到你的<em>專題搭子</em></h1><p>體驗版 · 點右上角頭像切換角色，請使用虛構資料。</p><div class="row search">${I('Search')}<input type="search" aria-label="搜尋專題" placeholder="搜尋專題、技能或職缺" value="${esc(q)}" oninput="q=this.value;list()" onkeydown="if(event.key==='Enter')searchNow()">${btn('搜尋','searchNow()','primary')}</div></section>`)+`<div class="row top" id="heading"><h2>${page?pages[page]:'探索專題'}</h2><span class="count" id="count"></span><select aria-label="排序" class="push" onchange="sort=+this.value;list()">${opt(0,'最新發布',!sort)+opt(1,'最多缺額',sort)}</select></div><div id="filters" class="filters"></div><div id="grid" class="grid"></div>`
+ $('main').innerHTML=(page?'':`<section class="hero">${$('art').innerHTML}<h1>找到你的<em>專題搭子</em></h1><p>跨系組隊，讓你的好點子變成作品。</p><div class="row search">${I('Search')}<input type="search" aria-label="搜尋專題" placeholder="搜尋專題、技能或職缺" value="${esc(q)}" oninput="q=this.value;list()" onkeydown="if(event.key==='Enter')searchNow()">${btn('搜尋','searchNow()','primary')}</div></section>`)+`<div class="row top" id="heading"><h2>${page?pages[page]:'探索專題'}</h2><span class="count" id="count"></span><select aria-label="排序" class="push" onchange="sort=+this.value;list()">${opt(0,'最新發布',!sort)+opt(1,'最多缺額',sort)}</select></div><div id="filters" class="filters"></div><div id="grid" class="grid"></div>`
+ if(!page&&localPosts().length)$('heading').insertAdjacentHTML('beforebegin','<div class="panel row wrap"><strong>這台裝置有舊版貼文，尚未自動公開。</strong>'+btn('匯入舊貼文','imports()','outline push')+'</div>')
  list()
 }
 function searchNow(){list();$('heading').scrollIntoView({behavior:'smooth'})}
@@ -78,33 +122,29 @@ function list(){
  $('filters').innerHTML=cats.map((s,i)=>btn(s,'cat='+i+';list()',cat===i?'active':'')).join('')+`<select aria-label="技能篩選" class="push" onchange="skill=this.value;list()">${opt('','所有技能',!skill)}${[...new Set(db.projects.flatMap(p=>p.tags))].sort().map(t=>opt(t,t,t===skill)).join('')}</select>`
  let rows=db.projects.filter(p=>(page===1?member(p):page===3?me().saved.includes(p.id):true)&&(!cat||p.cat===cat)&&(!skill||p.tags.includes(skill))&&[p.name,p.desc,...p.tags,...p.roles].join(' ').toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>(sort&&openRoles(b).length-openRoles(a).length)||b.time-a.time)
  $('count').textContent=rows.length
- $('grid').innerHTML=rows.map(card).join('')||`<div class="panel" style="grid-column:1/-1;text-align:center">目前沒有符合的專題${btn('回到招募大廳','go(0)','primary') .replace('class=', 'style="margin:12px auto" class=')}</div>`
+ $('grid').innerHTML=rows.map(card).join('')||`<div class="panel" style="grid-column:1/-1;text-align:center">${q||skill||cat?'沒有符合的專題，試試其他條件。':page===1?'你還沒有加入專題。':page===3?'你還沒有收藏專題。':'目前還沒有公開招募，歡迎發布第一篇。'}<div class="row" style="justify-content:center;margin-top:14px">${page||q||skill||cat?btn('回到招募大廳','go(0)','outline'):btn('發布招募','publish()','primary')}</div></div>`
 }
 function age(p){let h=Math.floor((Date.now()-p.time)/3600000);return h<1?'剛剛':h<24?h+' 小時前':Math.floor(h/24)+' 天前'}
 function tags(p){return '<div class="tags">'+p.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div>'}
 function card(p){
- let i=p.id%6,saved=me().saved.includes(p.id),roles=openRoles(p)
+ let i=p.id%6,saved=uid&&me().saved.includes(p.id),roles=openRoles(p)
  return `<article tabindex="0" onclick="detail(${p.id})" onkeydown="if(event.target===this&&event.key==='Enter')detail(${p.id})"><div class="row"><span class="symbol" style="background:${['#d9f4df','#ebe5ff','#ffe4d9','#fff1cb','#dcecff','#ffe3eb'][i]};color:${['#178556','#7656cf','#de6138','#cc870e','#3869ca','#c44d72'][i]}">${I(['Leaf','Bot','AudioLines','Utensils','Box','PawPrint'][i])}</span><span class="status">${page===1?(p.owner===uid?'發起人':'成員'):roles.length?'招募中':'已額滿'}</span><button class="push save ${saved?'saved':''}" aria-label="${saved?'取消收藏':'收藏專題'}" onclick="event.stopPropagation();favorite(${p.id})">${I('Bookmark')}</button></div><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>${tags(p)}<div class="row role">${I('Users')}${esc(roles.map(r=>p.roles[r]).join('、')||'招募已滿')}</div><footer class="row">${avatar(p.owner)}${person(p.owner)} · ${esc(db.people[p.owner].dep)}<span class="push">${age(p)}</span></footer>${page===1?btn('任務看板','event.stopPropagation();board('+p.id+')','outline'):''}</article>`
 }
-function favorite(id){let s=me().saved.includes(id);save(()=>me().saved=s?me().saved.filter(x=>x!==id):[...me().saved,id],s?'已取消收藏':'已加入收藏')}
+function favorite(id){if(!uid)return login();let s=me().saved.includes(id);save('favorite',{project:id},s?'已取消收藏':'已加入收藏')}
 function modal(title,html){dlg.innerHTML=`<div class="row"><h2>${esc(title)}</h2>${btn(I('X'),'dlg.close()','push')}</div>`+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 function field(label,name,value='',type='text',req=true){return `<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" maxlength="120" ${req?'required':''}></label>`}
 function form(html,label,fn){modal(label,`<form>${html}<button class="primary">${label}</button></form>`);dlg.querySelector('form').onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));for(let k in data)data[k]=data[k].trim();if([...e.target.querySelectorAll('[required]')].some(i=>!data[i.name]))return alert('請填寫必填欄位');fn(data)}}
-function profile(){
- modal('個人檔案',`<p>${person(uid)} · ${esc(me().dep)}</p>${btn('編輯個人檔案','edit()','outline')}<h3>切換示範角色</h3><small>角色共用此瀏覽器的體驗資料。請使用虛構資料。</small>${db.people.map((u,i)=>btn(avatar(i)+person(i)+' · '+esc(u.dep)+(i===uid?' ✓':''),'switchTo('+i+')')).join('')}<small>${offline?'體驗版 · 資料只儲存在此瀏覽器':'私人版 · 資料儲存在你的雲端資料庫'}</small>`)
-}
-function switchTo(i){uid=i;sessionStorage.setItem('CollabHub.demo.role',i);go(0);note('目前角色為 '+me().name)}
 const valid=url=>{try{return new URL(url).protocol==='https:'}catch{return false}}
-function edit(){let u=me();form(field('姓名','name',u.name)+field('科系','dep',u.dep)+field('技能（逗號分隔）','skills',u.skills,'text',false)+field('作品集網址（選填，限 HTTPS）','url',u.url,'url',false),'儲存個人檔案',d=>{if(d.url&&!valid(d.url))return alert('請使用 HTTPS 網址');save(()=>Object.assign(u,d),'已儲存個人檔案')})}
+function edit(){let u=me();form(field('公開暱稱','name',u.name)+field('科系','dep',u.dep)+field('技能（逗號分隔）','skills',u.skills,'text',false)+field('作品集網址（應徵時必填，限 HTTPS）','url',u.url,'url',false),'儲存個人檔案',d=>{if(d.url&&!valid(d.url))return alert('請使用 HTTPS 網址');save('profile',d,'已儲存個人檔案')})}
 const split=s=>s.split(/[,、，]/).map(x=>x.trim()).filter(Boolean)
-function publish(){form(field('專題名稱','name')+`<label>分類<select name="cat">${cats.slice(1).map((s,i)=>opt(i+1,s)).join('')}</select></label><label>專題說明<textarea name="desc" rows="3" required maxlength="1000"></textarea></label>`+field('職缺（每項 1 人，以逗號分隔）','roles')+field('技能標籤（以逗號分隔）','tags'),'發布招募',d=>{let roles=split(d.roles),tags=[...new Set(split(d.tags))];if(!tags.length||!roles.length)return alert('請填寫職缺與技能');save(()=>db.projects.push({...d,cat:+d.cat,id:db.projects.length,time:Date.now(),owner:uid,roles,tags,apps:[],tasks:[]}),'已發布招募',()=>go(0))})}
+function publish(old=null){if(!uid)return login();form('<small>發布後，所有人都能看到招募內容、暱稱及科系。請勿填寫私人聯絡資料。</small>'+field('專題名稱','name',old?.name||'')+`<label>分類<select name="cat">${cats.slice(1).map((s,i)=>opt(i+1,s,i+1===old?.cat)).join('')}</select></label><label>專題說明<textarea name="desc" rows="3" required maxlength="1000">${esc(old?.desc)}</textarea></label>`+field('職缺（每項 1 人，以逗號分隔）','roles',old?.roles.join('、')||'')+field('技能標籤（以逗號分隔）','tags',old?.tags.join('、')||''),'發布招募',d=>{let roles=split(d.roles),tags=[...new Set(split(d.tags))];if(!tags.length||!roles.length)return alert('請填寫職缺與技能');save('publish',{...d,roles,tags},'已發布招募',()=>go(0))})}
 function detail(id){
  let p=P(id),a=app(p),r=openRoles(p)
  modal(p.name,`<p class="muted">${person(p.owner)} · ${esc(db.people[p.owner].dep)} · ${cats[p.cat]}</p><p>${esc(p.desc)}</p>${tags(p)}<b>招募職缺（剩餘 ${r.length} 名）</b>${p.roles.map((s,i)=>`<p>${esc(s)}　${r.includes(i)?'招募中':'已額滿'}</p>`).join('')}${member(p)?btn('任務看板','board('+id+')','primary')+(p.owner===uid?btn('審核應徵','go(2)'):''):a?'<p>您已申請過此專案 · '+statuses[a.status]+'</p>':r.length?btn('一鍵應徵','applyFor('+id+')','primary'):'<button disabled>招募已滿</button>'}`)
 }
-function applyFor(id){let p=P(id)
+function applyFor(id){if(!uid)return login();let p=P(id)
  if(!split(me().skills).length||!valid(me().url))return modal('請先完善個人檔案與作品集',btn('編輯個人檔案','edit()'))
- form(`<p>應徵「${esc(p.name)}」</p><label>應徵職缺<select name="role">${openRoles(p).map(i=>opt(i,p.roles[i])).join('')}</select></label>`+field('作品集連結','url',me().url,'url')+field('自我介紹（選填）','msg','','text',false),'送出申請',d=>{if(!valid(d.url))return alert('請使用 HTTPS 網址');if(app(p)||!openRoles(p).includes(+d.role))return detail(id);save(()=>p.apps.push({...d,r:+d.role,u:uid,status:0}),'申請已送出 · 待審核',()=>go(2))})
+ form(`<p>應徵「${esc(p.name)}」</p><label>應徵職缺<select name="role">${openRoles(p).map(i=>opt(i,p.roles[i])).join('')}</select></label>`+field('作品集連結','url',me().url,'url')+field('自我介紹（選填）','msg','','text',false),'送出申請',d=>{if(!valid(d.url))return alert('請使用 HTTPS 網址');if(app(p)||!openRoles(p).includes(+d.role))return detail(id);save('apply',{...d,project:id,r:+d.role},'申請已送出 · 待審核',()=>go(2))})
 }
 function manage(){
  let mine='',received=''
@@ -116,7 +156,7 @@ function manage(){
  $('main').innerHTML='<h2 class="top">我的應徵</h2>'+(mine||'尚未投遞應徵')+'<h2 class="top">收到的申請</h2>'+(received||'目前沒有收到申請')
 }
 function review(id,i,status){let p=P(id),a=p.apps[i];if(uid!==p.owner||a.status||!openRoles(p).includes(a.r))return
- save(()=>{a.status=status;if(status===1)p.apps.forEach(b=>{if(!b.status&&b.r===a.r)b.status=2})},status===1?'已錄取，成員已加入專題':'已婉拒申請')}
+ save('review',{project:id,u:a.u,status},status===1?'已錄取，成員已加入專題':'已婉拒申請')}
 let current,drag
 function board(id){
  let p=P(id);if(!member(p))return
@@ -125,9 +165,9 @@ function board(id){
  $('main').innerHTML=`<div class="row top wrap">${btn('我的專題','go(1)','outline')}<h2>${esc(p.name)}</h2>${uid===p.owner?btn(I('Plus')+'新增任務','newTask()','primary push'):''}</div><div class="panel">團隊成員　${members(p).map(person).join('、')}<p>里程碑進度　${done} / ${p.tasks.length} 項完成</p><progress value="${done}" max="${p.tasks.length||1}"></progress></div><div class="board">${states.map((s,j)=>`<section class="col" ondragover="event.preventDefault()" ondrop="event.preventDefault();move(drag,${j})"><b>${s}　${p.tasks.filter(t=>t.state===j).length}</b>${p.tasks.map((t,i)=>t.state!==j?'':`<div class="panel" draggable="true" ondragstart="drag=${i};event.dataTransfer.setData('text/plain','task')" ondragend="drag=null"><strong>${esc(t.name)}</strong><p>${person(t.u)}　${esc(t.due)}</p><select aria-label="任務狀態" onchange="move(${i},+this.value)">${states.map((x,k)=>opt(k,x,j===k)).join('')}</select></div>`).join('')}</section>`).join('')}</div>`
 }
 const members=p=>[p.owner,...p.apps.filter(a=>a.status===1).map(a=>a.u)]
-function newTask(){let p=P(current);if(p.owner!==uid)return;form(field('任務名稱','name')+`<label>指派給<select name="u">${members(p).map(u=>opt(u,db.people[u].name)).join('')}</select></label>`+field('截止日期（選填）','due','','date',false),'新增任務',d=>save(()=>p.tasks.push({...d,u:+d.u,state:0}),'已新增任務',()=>board(current)))}
-function move(i,state){let p=P(current);if(!member(p)||!p.tasks[i])return;save(()=>p.tasks[i].state=state,'進度已更新',()=>board(current))}
-init()
+function newTask(){let p=P(current);if(p.owner!==uid)return;form(field('任務名稱','name')+`<label>指派給<select name="u">${members(p).map(u=>opt(u,db.people[u].name)).join('')}</select></label>`+field('截止日期（選填）','due','','date',false),'新增任務',d=>save('task',{...d,project:current},'已新增任務',()=>board(current)))}
+function move(i,state){let p=P(current);if(!member(p)||!p.tasks[i])return;save('move',{project:current,id:p.tasks[i].id,state},'進度已更新',()=>board(current))}
+init().catch(()=>$('main').innerHTML='<div class="panel">網站暫時無法連線。<button onclick="location.reload()">重新整理</button></div>')
 </script></html>
 <!-- ISC License
 
