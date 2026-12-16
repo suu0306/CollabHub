@@ -1,0 +1,1 @@
+export const metadata={title:"CollabHub 專題搭子",description:"跨系招募與團隊進度看板"};export default function Layout({children}:{children:React.ReactNode}){return <html lang="zh-Hant"><body>{children}</body></html>}

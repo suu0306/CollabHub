@@ -1,0 +1,174 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>專題搭子 CollabHub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#19332e;background:#f7f9f8;font:16px/1.6 "Microsoft JhengHei",sans-serif;--g:#08765b}header{background:white;border-bottom:1px solid #e3eae6}main,header>div{width:min(1160px,92%);margin:auto}header>div,.row,nav,button,.tags,.filters,.brand{display:flex;align-items:center;gap:10px}header>div{height:76px;gap:40px}.brand{font-size:22px;font-weight:900;letter-spacing:.4px;cursor:pointer}.brand svg{width:40px;height:40px}nav{height:100%;gap:25px}button,input,textarea,select{font:inherit;color:inherit;border:none;background:none;min-width:0}button,select{cursor:pointer}button{font-weight:600;justify-content:center;padding:9px 13px;border-radius:10px;white-space:nowrap;gap:7px}button:hover,.active{color:var(--g);background:#e7f4ee}nav button{border-radius:0;height:100%;color:#596862;padding:4px 3px 0;border-bottom:3px solid transparent}nav .active{border-color:var(--g);background:none}.push{margin-left:auto}.primary{background:var(--g);color:white;padding:11px 19px}.primary:hover{background:#065940;color:white}button:disabled{opacity:.55;cursor:default}svg{height:20px;width:20px;flex:none}.avatar,.symbol{display:grid;place-items:center;border-radius:50%;background:#ffe4bc;color:#86461a;height:38px;width:38px;font-weight:bold}
+.hero{position:relative;background:#ddf4e9;border-radius:22px;overflow:hidden;padding:38px 44px;margin:30px 0 32px;isolation:isolate}.hero>svg{position:absolute;height:100%;width:auto;right:0;top:0;z-index:-1}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,3vw,44px);letter-spacing:1px;line-height:1.35;font-weight:900}em{color:var(--g);font-style:normal}.hero p{color:#44665b;margin:8px 0 23px;font-size:17px}.search{background:white;padding:6px 6px 6px 18px;max-width:490px;border-radius:13px;box-shadow:0 4px 15px #19584310;color:#687a74}.search input{flex:1;outline:none}.search:focus-within{outline:2px solid var(--g)}.search button{padding:9px 23px}
+h2{font-size:25px}.count,.tag,.status{font-size:14px;padding:4px 10px;background:#edf2f0;border-radius:7px;color:#50625e}.count{border-radius:40px;background:#e2f2ea;color:#09684e;font-weight:bold}.filters{margin:17px 0 22px;flex-wrap:wrap;gap:9px}.filters button,select,.outline{border:1px solid #dae3df;background:white;font-size:15px;font-weight:500;border-radius:10px;padding:9px 16px}.filters button{border-radius:30px}.filters button.active,.filters button:hover{background:var(--g);border-color:var(--g);color:white}select{appearance:none;padding-right:33px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23395046' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:50px}article,.panel{background:white;border:1px solid #e0e7e3;border-radius:17px;padding:23px;box-shadow:0 3px 8px #1c4b3804;overflow-wrap:anywhere}article{cursor:pointer;display:flex;flex-direction:column;transition:.2s}article:hover{transform:translateY(-3px);box-shadow:0 7px 24px #10453010;border-color:#a1cebb}.symbol{width:52px;height:52px;border-radius:15px}.symbol svg{width:30px;height:30px}.status{background:#e4f7ed;color:#087151;font-weight:600;border-radius:20px}.status:before{content:"";display:inline-block;width:7px;height:7px;background:#12a673;border-radius:50%;margin-right:6px;vertical-align:2px}h3{font-size:21px;margin:15px 0 6px}.muted,article p,small{color:#63746f;font-size:15px}article p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:48px}.tags{flex-wrap:wrap;margin:15px 0 19px;gap:7px}.role{font-size:15px;margin-top:auto;flex-wrap:wrap;gap:6px}.role svg{color:var(--g)}footer{border-top:1px solid #edf0ef;margin-top:17px;padding-top:14px;font-size:14px;color:#65746e}footer .avatar{width:28px;height:28px;font-size:14px}footer svg{width:16px}.saved svg{fill:#0c8666;color:#0c8666}.save{padding:7px;color:#73857e}.save svg{height:23px;width:23px}
+dialog{color:inherit;border:0;border-radius:20px;width:min(510px,94%);padding:26px;max-height:91dvh}dialog::backdrop{background:#09271f77}dialog p,.panel p{margin:13px 0;white-space:pre-wrap;overflow-wrap:anywhere}form label{display:block;font-weight:600;margin:14px 0}form input,form textarea,form select{width:100%;padding:10px;border:1px solid #cedbd5;border-radius:9px;margin-top:5px;font-weight:400}textarea{resize:vertical}form button,dialog>.primary{width:100%}.panel{margin:14px 0}.panel .row,.wrap{flex-wrap:wrap}.panel h3{margin:0}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.col{background:#e9efec;padding:16px;border-radius:14px;min-height:200px}.col .panel{padding:15px}a{color:var(--g)}#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#173c31;color:white;padding:12px 22px;border-radius:14px;z-index:8}#toast:empty{display:none}main{padding-bottom:60px}progress{width:100%;accent-color:var(--g)}.top{margin:31px 0 19px}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero>svg{right:-100px}.search{max-width:45%}header>div{gap:12px}nav{gap:12px}.filters .push{margin:0}}
+@media(max-width:800px){header>div{height:auto;padding-top:12px;flex-wrap:wrap;gap:5px}nav{order:4;width:100%;justify-content:space-between;height:51px;gap:0}nav button{font-size:14px}.brand{font-size:19px;gap:4px}header .primary{padding:9px;font-size:14px}.hero{padding:23px 19px 146px;margin:18px 0}.hero>svg{height:155px;top:auto;bottom:0;right:0}.hero p{font-size:14px;margin:6px 0 15px}.search{max-width:none;font-size:14px}.search button{padding:8px 13px}.board{grid-template-columns:1fr}.filters button,select{padding:7px 11px;font-size:14px}select{padding-right:31px}.filters{gap:6px}.profile{padding:3px}.profile svg{display:none}}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.hero h1{font-size:29px}article{padding:19px}.profile .avatar{height:32px;width:32px}nav svg{display:none}}
+</style><header><div id="bar"></div></header><main id="main"></main><dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<template id="art"><svg viewBox="0 0 680 265" xmlns="http://www.w3.org/2000/svg">
+<defs><g id="pine"><path fill="#31896f" d="M0 0l-13 32h6l-12 24h38L7 32h6Z"/><path stroke="#185b4c" stroke-width="3" d="M0 20v49"/></g><g id="cloud" fill="#fff" opacity=".85"><path d="M0 0q7-18 27-15a24 24 0 0146 3Q96-16 100 0"/></g></defs>
+<circle cx="494" cy="84" r="49" fill="#ffcf69"/><use href="#cloud" x="275" y="66"/><use href="#cloud" x="563" y="86"/>
+<path fill="#addfca" d="M35 265Q100 205 204 171L307 93l52 45 65-60 105 89 101-70 50 35v133"/><path fill="#f3fff7" d="M388 111l36-33 38 32-28-10-10 9-9-11zM278 115l29-22 28 24-30-10z"/>
+<path fill="#76c4a7" d="M150 221Q320 107 414 164T680 120v145H150"/>
+<path fill="#47a98a" d="M295 265Q433 143 578 140Q640 132 680 151v114"/>
+<path stroke="#205346" stroke-width="4" d="M574 143V47"/><path fill="#ff7650" d="M576 48q19 9 49 6l-12 14 10 13q-25 2-47-6"/>
+<path fill="#a4d777" d="M49 265Q207 195 409 194T680 172v93"/>
+<path fill="#fff0b4" d="M575 140Q428 165 522 185T450 265h134q102-58-29-81t20-44"/>
+<use href="#pine" transform="translate(614 115) scale(1.1)"/><use href="#pine" transform="translate(656 76) scale(1.8)"/><use href="#pine" transform="translate(220 148) scale(.9)"/><use href="#pine" transform="translate(191 177) scale(.65)"/>
+<path fill="#409e71" d="M0 265Q172 172 340 234l110 31M553 265q50-61 127-67v67"/>
+<g stroke="#194d40" stroke-linecap="round" fill="none"><path stroke-width="2" d="M506 22q6-3 11 4 2-7 10-8M458 41q5-2 9 3 1-6 8-6"/><path stroke-dasharray="5 7" stroke-width="2" d="M96 161q56-98 112-52t-14 11Q153 90 250 47"/></g>
+<path fill="#038164" d="M214 41l57-13-21 49-10-21z"/><path fill="#68c9a8" d="M240 56l31-28-38 25-5 14z"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#142f3c" stroke-width="20" d="M321 193l-24 63m41-59 16 60M422 198l-7 62m28-60 25 58"/>
+<path stroke="#ffb279" stroke-width="13" fill="none" d="M349 150l28-33 6-23M412 149l-24-30-3-24M459 163l22 44M299 155l-25 43"/>
+<path stroke="#ffb62e" stroke-width="25" d="M349 149l22-24m-66 26-20 27"/><path fill="#ffb62e" d="M293 201l8-60q13-24 49-9l14 73z"/>
+<path stroke="#13806d" stroke-width="24" d="M415 151l-18-24m57 27 18 33"/><path fill="#13806d" d="M404 207l5-65q31-24 47 5l13 62z"/>
+<path fill="#132f39" d="M415 118q-1-33 29-24 13 3 15 24t25 17q-16 29-44 4z"/>
+<circle fill="#ffb279" cx="335" cy="110" r="20"/><circle fill="#ffb279" cx="430" cy="118" r="18"/>
+<path fill="#173541" d="M310 105q-7-21 15-24 22-3 29 18l-11 3-5 12-6-5q-7 1-2 11l-15 2zM422 101q3 12 15 16-6 10 0 16l18-4-6-23z"/>
+<path fill="#f77342" d="M409 106q9-29 35-16 11 5 12 20l-47-1-18-4z"/>
+<rect fill="#194f55" x="290" y="131" width="51" height="70" rx="17"/><rect fill="#2a7472" x="295" y="164" width="41" height="28" rx="7"/><path stroke="#f3de9e" stroke-width="4" d="M309 148h12M302 172h26"/>
+<rect fill="#f17c46" x="422" y="139" width="48" height="65" rx="16"/><rect fill="#ffac59" x="428" y="168" width="37" height="26" rx="7"/><path stroke="#fff3ca" stroke-width="4" d="M441 153h10M434 176h22"/>
+<path stroke="#ff9850" stroke-width="4" d="M369 91l-9-6m20-5-2-10m16 16 8-9"/>
+</g><path fill="#175e50" d="M0 265q128-30 250 0m333 0q-27-51 14-27-2-41 32-7 6-60 27-18l24-18v70"/>
+</svg></template><script>
+const icons={"Compass":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-compass\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"></path></svg>","PanelsTopLeft":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-panels-top-left\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"M3 9h18\"></path><path d=\"M9 21V9\"></path></svg>","Inbox":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-inbox\" aria-hidden=\"true\"><polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"></polyline><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"></path></svg>","Bookmark":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bookmark\" aria-hidden=\"true\"><path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"></path></svg>","Plus":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>","ChevronDown":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>","Search":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-search\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle></svg>","Leaf":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-leaf\" aria-hidden=\"true\"><path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"></path><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"></path></svg>","Bot":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bot\" aria-hidden=\"true\"><path d=\"M12 8V4H8\"></path><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\"></rect><path d=\"M2 14h2\"></path><path d=\"M20 14h2\"></path><path d=\"M15 13v2\"></path><path d=\"M9 13v2\"></path></svg>","AudioLines":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-audio-lines\" aria-hidden=\"true\"><path d=\"M2 10v3\"></path><path d=\"M6 6v11\"></path><path d=\"M10 3v18\"></path><path d=\"M14 8v7\"></path><path d=\"M18 5v13\"></path><path d=\"M22 10v3\"></path></svg>","Utensils":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-utensils\" aria-hidden=\"true\"><path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"></path><path d=\"M7 2v20\"></path><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"></path></svg>","Box":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-box\" aria-hidden=\"true\"><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"></path><path d=\"m3.3 7 8.7 5 8.7-5\"></path><path d=\"M12 22V12\"></path></svg>","PawPrint":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-paw-print\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"4\" r=\"2\"></circle><circle cx=\"18\" cy=\"8\" r=\"2\"></circle><circle cx=\"20\" cy=\"16\" r=\"2\"></circle><path d=\"M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z\"></path></svg>","Users":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-users\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"></path><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle></svg>","X":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>"};
+const $=id=>document.getElementById(id),I=n=>icons[n],esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+const cats=['全部','網站開發','行動應用','AI 應用','設計創作','其他'],pages=['招募大廳','我的專題','應徵管理','我的收藏'],states=['待處理','進行中','已完成'],statuses=['待審核','已錄取','未錄取']
+let people=['林小晴 資管系 Figma,React','陳宇翔 資工系 Python,React','許子涵 設計系 UI/UX,Figma','吳柏翰 資管系 Flutter,SQL','張語安 傳播系 企劃,剪輯'].map(s=>{let [name,dep,skills]=s.split(' ');return {name,dep,skills,url:'https://github.com/example',saved:[]}})
+let projects=[
+['綠點・校園二手交換平台','讓閒置物品在校園裡找到新主人，透過地圖定位與面交預約，打造永續校園。',1,'React,Firebase,Figma','前端工程師,UI 設計師',1],
+['AI 智慧筆記助手','用 AI 將課堂錄音整理成重點摘要，自動生成複習題，幫助同學準備考試。',3,'Python,OpenAI,FastAPI','後端工程師,AI 工程師',2],
+['聲嶼・心情音樂日記','用一首歌記錄每天的心情，將情緒變化轉成專屬於你的音樂地圖。',2,'Flutter,UI/UX,Figma','App 工程師,視覺設計師',3],
+['食光・校園美食地圖','整合校園周邊的店家菜單與評價，依照預算與步行距離推薦午餐。',1,'Vue,Node.js,SQL','前端工程師,資料分析師',0],
+['島嶼記憶互動展','採集在地故事與街道影像，用動態視覺打造可互動的線上展覽。',4,'Blender,Three.js,Figma','動態設計師,策展企劃',4],
+['毛孩回家計畫','透過影像辨識比對走失動物與協尋通報，協助飼主找回走失的寵物。',3,'Python,PyTorch,React','AI 工程師,前端工程師',1],
+['一起動・運動揪團','依時段和場地尋找球友，整合報名、候補與行程提醒。',2,'Swift,Firebase','iOS 工程師,產品設計師',3],
+['老城散步指南','訪談老店主人，製作一份結合聲音與插畫的城市散步指南。',5,'插畫,企劃,剪輯','聲音剪輯,插畫師',4]
+].map(([name,desc,cat,tags,roles,owner],id)=>({id,name,desc,cat,tags:tags.split(','),roles:roles.split(','),owner,time:Date.now()-(id+1)**2*3600000,apps:[],tasks:[]}))
+projects[3].apps=[{u:2,r:0,status:1,url:people[2].url,msg:'我能負責地圖介面。'},{u:1,r:1,status:0,url:people[1].url,msg:'我熟悉 Python 和商圈資料分析。'}]
+projects[3].tasks=['訪談校園周邊店家','繪製地圖頁原型','整理店家菜單資料'].map((name,i)=>({name,u:i%2*2,state:2-i,due:''}))
+let db={people,projects},uid=+sessionStorage.getItem('roleHub')||0,rev=0,page=0,cat=0,q='',skill='',sort=0,offline=location.protocol==='file:',key='collabHubV3',timer,busy=false
+const me=()=>db.people[uid],P=id=>db.projects[id],app=p=>p.apps.find(a=>a.u===uid),member=p=>p.owner===uid||app(p)?.status===1,openRoles=p=>p.roles.map((_,i)=>i).filter(i=>!p.apps.some(a=>a.status===1&&a.r===i)),person=u=>esc(db.people[u].name),avatar=u=>`<span class="avatar" style="background:${['#ffe4bc','#dcf1e8','#efe3ff','#dfeaff','#ffe1e2'][u]}">${esc(db.people[u].name.slice(-1))}</span>`
+function note(s){clearTimeout(timer);$('toast').textContent=s;timer=setTimeout(()=>$('toast').textContent='',3000)}
+async function init(){try{if(offline){db=JSON.parse(localStorage.getItem(key))||db}else{let r=await fetch('/api');if(!r.ok)throw Error();let v=await r.json();rev=v.revision;if(rev)db=JSON.parse(v.payload)}render()}catch{$('main').innerHTML='<div class="panel">資料讀取失敗，請確認登入與網路連線。<button onclick="location.reload()">重新載入</button></div>'}}
+async function save(change,msg,after){
+ if(busy)return;busy=true;let prev=structuredClone(db)
+ try{change();let payload=JSON.stringify(db)
+ if(offline)localStorage.setItem(key,payload)
+ else{let r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({revision:rev,payload})});if(!r.ok)throw Error(r.status);rev++}
+ }catch(e){db=prev;busy=false;alert(e.message==='409'?'其他分頁已更新資料，請重新整理。':'儲存失敗，請確認連線與儲存空間。');return}
+ busy=false;dlg.close();render();if(after)after();note(msg)
+}
+const btn=(label,act,cls='')=>`<button type="button" class="${cls}" onclick="${act}">${label}</button>`,opt=(v,label,on)=>`<option value="${esc(v)}" ${on?'selected':''}>${esc(label)}</option>`
+function go(n){page=n;cat=0;q=skill='';dlg.close();render();scrollTo(0,0)}
+function render(){
+ $('bar').innerHTML=`<div class="brand" onclick="go(0)"><svg viewBox="0 0 40 40"><g transform="rotate(40 20 20)" fill="none" stroke-width="6"><rect x="4" y="6" width="15" height="28" rx="7.5" stroke="#0c775e"/><rect x="21" y="6" width="15" height="28" rx="7.5" stroke="#57bc8e"/></g></svg>專題搭子</div><nav>${pages.map((s,i)=>btn(I(['Compass','PanelsTopLeft','Inbox','Bookmark'][i])+s,'go('+i+')',page===i?'active':'')).join('')}</nav>${btn(I('Plus')+'發布招募','publish()','primary push')}<button class="profile" aria-label="個人檔案與切換角色" onclick="profile()">${avatar(uid)}${I('ChevronDown')}</button>`
+ if(page===2)return manage()
+ $('main').innerHTML=(page?'':`<section class="hero">${$('art').innerHTML}<h1>找到你的<em>專題搭子</em></h1><p>跨系組隊，讓你的好點子變成作品。</p><div class="row search">${I('Search')}<input type="search" aria-label="搜尋專題" placeholder="搜尋專題、技能或職缺" value="${esc(q)}" oninput="q=this.value;list()" onkeydown="if(event.key==='Enter')searchNow()">${btn('搜尋','searchNow()','primary')}</div></section>`)+`<div class="row top" id="heading"><h2>${page?pages[page]:'探索專題'}</h2><span class="count" id="count"></span><select aria-label="排序" class="push" onchange="sort=+this.value;list()">${opt(0,'最新發布',!sort)+opt(1,'最多缺額',sort)}</select></div><div id="filters" class="filters"></div><div id="grid" class="grid"></div>`
+ list()
+}
+function searchNow(){list();$('heading').scrollIntoView({behavior:'smooth'})}
+function list(){
+ $('filters').innerHTML=cats.map((s,i)=>btn(s,'cat='+i+';list()',cat===i?'active':'')).join('')+`<select aria-label="技能篩選" class="push" onchange="skill=this.value;list()">${opt('','所有技能',!skill)}${[...new Set(db.projects.flatMap(p=>p.tags))].sort().map(t=>opt(t,t,t===skill)).join('')}</select>`
+ let rows=db.projects.filter(p=>(page===1?member(p):page===3?me().saved.includes(p.id):true)&&(!cat||p.cat===cat)&&(!skill||p.tags.includes(skill))&&[p.name,p.desc,...p.tags,...p.roles].join(' ').toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>(sort&&openRoles(b).length-openRoles(a).length)||b.time-a.time)
+ $('count').textContent=rows.length
+ $('grid').innerHTML=rows.map(card).join('')||`<div class="panel" style="grid-column:1/-1;text-align:center">目前沒有符合的專題${btn('回到招募大廳','go(0)','primary') .replace('class=', 'style="margin:12px auto" class=')}</div>`
+}
+function age(p){let h=Math.floor((Date.now()-p.time)/3600000);return h<1?'剛剛':h<24?h+' 小時前':Math.floor(h/24)+' 天前'}
+function tags(p){return '<div class="tags">'+p.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div>'}
+function card(p){
+ let i=p.id%6,saved=me().saved.includes(p.id),roles=openRoles(p)
+ return `<article tabindex="0" onclick="detail(${p.id})" onkeydown="if(event.target===this&&event.key==='Enter')detail(${p.id})"><div class="row"><span class="symbol" style="background:${['#d9f4df','#ebe5ff','#ffe4d9','#fff1cb','#dcecff','#ffe3eb'][i]};color:${['#178556','#7656cf','#de6138','#cc870e','#3869ca','#c44d72'][i]}">${I(['Leaf','Bot','AudioLines','Utensils','Box','PawPrint'][i])}</span><span class="status">${page===1?(p.owner===uid?'發起人':'成員'):roles.length?'招募中':'已額滿'}</span><button class="push save ${saved?'saved':''}" aria-label="${saved?'取消收藏':'收藏專題'}" onclick="event.stopPropagation();favorite(${p.id})">${I('Bookmark')}</button></div><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>${tags(p)}<div class="row role">${I('Users')}${esc(roles.map(r=>p.roles[r]).join('、')||'招募已滿')}</div><footer class="row">${avatar(p.owner)}${person(p.owner)} · ${esc(db.people[p.owner].dep)}<span class="push">${age(p)}</span></footer>${page===1?btn('任務看板','event.stopPropagation();board('+p.id+')','outline'):''}</article>`
+}
+function favorite(id){let s=me().saved.includes(id);save(()=>me().saved=s?me().saved.filter(x=>x!==id):[...me().saved,id],s?'已取消收藏':'已加入收藏')}
+function modal(title,html){dlg.innerHTML=`<div class="row"><h2>${esc(title)}</h2>${btn(I('X'),'dlg.close()','push')}</div>`+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function field(label,name,value='',type='text',req=true){return `<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" maxlength="120" ${req?'required':''}></label>`}
+function form(html,label,fn){modal(label,`<form>${html}<button class="primary">${label}</button></form>`);dlg.querySelector('form').onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));for(let k in data)data[k]=data[k].trim();if([...e.target.querySelectorAll('[required]')].some(i=>!data[i.name]))return alert('請填寫必填欄位');fn(data)}}
+function profile(){
+ modal('個人檔案',`<p>${person(uid)} · ${esc(me().dep)}</p>${btn('編輯個人檔案','edit()','outline')}<h3>切換示範角色</h3><small>角色共用這個私人示範空間。請使用虛構資料。</small>${db.people.map((u,i)=>btn(avatar(i)+person(i)+' · '+esc(u.dep)+(i===uid?' ✓':''),'switchTo('+i+')')).join('')}<small>${offline?'離線版 · 資料儲存在此瀏覽器':'私人版 · 資料儲存在你的雲端資料庫'}</small>`)
+}
+function switchTo(i){uid=i;sessionStorage.setItem('roleHub',i);go(0);note('目前角色為 '+me().name)}
+const valid=url=>{try{return new URL(url).protocol==='https:'}catch{return false}}
+function edit(){let u=me();form(field('姓名','name',u.name)+field('科系','dep',u.dep)+field('技能（逗號分隔）','skills',u.skills,'text',false)+field('作品集網址（選填，限 HTTPS）','url',u.url,'url',false),'儲存個人檔案',d=>{if(d.url&&!valid(d.url))return alert('請使用 HTTPS 網址');save(()=>Object.assign(u,d),'已儲存個人檔案')})}
+const split=s=>s.split(/[,、，]/).map(x=>x.trim()).filter(Boolean)
+function publish(){form(field('專題名稱','name')+`<label>分類<select name="cat">${cats.slice(1).map((s,i)=>opt(i+1,s)).join('')}</select></label><label>專題說明<textarea name="desc" rows="3" required maxlength="1000"></textarea></label>`+field('職缺（每項 1 人，以逗號分隔）','roles')+field('技能標籤（以逗號分隔）','tags'),'發布招募',d=>{let roles=split(d.roles),tags=[...new Set(split(d.tags))];if(!tags.length||!roles.length)return alert('請填寫職缺與技能');save(()=>db.projects.push({...d,cat:+d.cat,id:db.projects.length,time:Date.now(),owner:uid,roles,tags,apps:[],tasks:[]}),'已發布招募',()=>go(0))})}
+function detail(id){
+ let p=P(id),a=app(p),r=openRoles(p)
+ modal(p.name,`<p class="muted">${person(p.owner)} · ${esc(db.people[p.owner].dep)} · ${cats[p.cat]}</p><p>${esc(p.desc)}</p>${tags(p)}<b>招募職缺（剩餘 ${r.length} 名）</b>${p.roles.map((s,i)=>`<p>${esc(s)}　${r.includes(i)?'招募中':'已額滿'}</p>`).join('')}${member(p)?btn('任務看板','board('+id+')','primary')+(p.owner===uid?btn('審核應徵','go(2)'):''):a?'<p>您已申請過此專案 · '+statuses[a.status]+'</p>':r.length?btn('一鍵應徵','applyFor('+id+')','primary'):'<button disabled>招募已滿</button>'}`)
+}
+function applyFor(id){let p=P(id)
+ if(!split(me().skills).length||!valid(me().url))return modal('請先完善個人檔案與作品集',btn('編輯個人檔案','edit()'))
+ form(`<p>應徵「${esc(p.name)}」</p><label>應徵職缺<select name="role">${openRoles(p).map(i=>opt(i,p.roles[i])).join('')}</select></label>`+field('作品集連結','url',me().url,'url')+field('自我介紹（選填）','msg','','text',false),'送出申請',d=>{if(!valid(d.url))return alert('請使用 HTTPS 網址');if(app(p)||!openRoles(p).includes(+d.role))return detail(id);save(()=>p.apps.push({...d,r:+d.role,u:uid,status:0}),'申請已送出 · 待審核',()=>go(2))})
+}
+function manage(){
+ let mine='',received=''
+ for(let p of db.projects)for(let [i,a] of p.apps.entries()){
+ let title=`<div class="row"><b>${esc(p.name)} · ${esc(p.roles[a.r])}</b><span class="count push">${statuses[a.status]}</span></div>`
+ if(a.u===uid)mine+=`<div class="panel">${title}<p>發起人　${person(p.owner)}</p>${btn(a.status===1?'任務看板':'查看專題',(a.status===1?'board':'detail')+'('+p.id+')','outline')}</div>`
+ if(p.owner===uid)received+=`<div class="panel">${title}<p>${person(a.u)} · ${esc(db.people[a.u].dep)} · ${esc(db.people[a.u].skills)}</p><p>${esc(a.msg)}</p><div class="row">${valid(a.url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(a.url)+'">查看作品集</a>':''}${a.status?'':btn('婉拒','review('+p.id+','+i+',2)','outline push')+btn('錄取','review('+p.id+','+i+',1)','primary')}</div></div>`
+ }
+ $('main').innerHTML='<h2 class="top">我的應徵</h2>'+(mine||'尚未投遞應徵')+'<h2 class="top">收到的申請</h2>'+(received||'目前沒有收到申請')
+}
+function review(id,i,status){let p=P(id),a=p.apps[i];if(uid!==p.owner||a.status||!openRoles(p).includes(a.r))return
+ save(()=>{a.status=status;if(status===1)p.apps.forEach(b=>{if(!b.status&&b.r===a.r)b.status=2})},status===1?'已錄取，成員已加入專題':'已婉拒申請')}
+let current,drag
+function board(id){
+ let p=P(id);if(!member(p))return
+ dlg.close();current=id;page=1;render()
+ let done=p.tasks.filter(t=>t.state===2).length
+ $('main').innerHTML=`<div class="row top wrap">${btn('我的專題','go(1)','outline')}<h2>${esc(p.name)}</h2>${uid===p.owner?btn(I('Plus')+'新增任務','newTask()','primary push'):''}</div><div class="panel">團隊成員　${members(p).map(person).join('、')}<p>里程碑進度　${done} / ${p.tasks.length} 項完成</p><progress value="${done}" max="${p.tasks.length||1}"></progress></div><div class="board">${states.map((s,j)=>`<section class="col" ondragover="event.preventDefault()" ondrop="event.preventDefault();move(drag,${j})"><b>${s}　${p.tasks.filter(t=>t.state===j).length}</b>${p.tasks.map((t,i)=>t.state!==j?'':`<div class="panel" draggable="true" ondragstart="drag=${i};event.dataTransfer.setData('text/plain','task')" ondragend="drag=null"><strong>${esc(t.name)}</strong><p>${person(t.u)}　${esc(t.due)}</p><select aria-label="任務狀態" onchange="move(${i},+this.value)">${states.map((x,k)=>opt(k,x,j===k)).join('')}</select></div>`).join('')}</section>`).join('')}</div>`
+}
+const members=p=>[p.owner,...p.apps.filter(a=>a.status===1).map(a=>a.u)]
+function newTask(){let p=P(current);if(p.owner!==uid)return;form(field('任務名稱','name')+`<label>指派給<select name="u">${members(p).map(u=>opt(u,db.people[u].name)).join('')}</select></label>`+field('截止日期（選填）','due','','date',false),'新增任務',d=>save(()=>p.tasks.push({...d,u:+d.u,state:0}),'已新增任務',()=>board(current)))}
+function move(i,state){let p=P(current);if(!member(p)||!p.tasks[i])return;save(()=>p.tasks[i].state=state,'進度已更新',()=>board(current))}
+init()
+</script></html>
+<!-- ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
